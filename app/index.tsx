@@ -1,5 +1,4 @@
 import React from "react";
-import Constants from 'expo-constants';
 import { View, Text, TextInput, Button, StyleSheet, ActivityIndicator, TouchableOpacity } from "react-native";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -7,7 +6,6 @@ import * as z from "zod";
 import { Stack, useRouter } from "expo-router";
 import { usePostAuth } from "@/lib/kubb";
 import { loadCredentials } from "@/hooks/use-auth";
-import { useMutation } from "@tanstack/react-query";
 
 const loginSchema = z.object({
   username: z.string().min(1, "Username is required"),
@@ -122,7 +120,7 @@ const styles = StyleSheet.create({
     padding: 12,
     marginBottom: 10,
     borderRadius: 8,
-    color: "white", // text color while typing
+    color: "white", 
   },
   inputFocused: {
     borderWidth: 2, 

@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from "react";
 import { 
   View, Text, TouchableOpacity, FlatList, Image, 
-  ActivityIndicator, TextInput, KeyboardAvoidingView, Platform 
+  TextInput, KeyboardAvoidingView, Platform 
 } from "react-native";
 import * as ImagePicker from "expo-image-picker";
 import { useLocalSearchParams } from "expo-router";
@@ -11,11 +11,6 @@ import { DecryptMessageBody, useGetNormalKeysChatId, useGetClientChatId } from "
 import { useMessagesAPI } from "@/hooks/use-websockets-messages";
 import dayjs from 'dayjs';
 
-interface ConversationProps {
-  sender: GetUser | undefined; 
-  receiver: GetUser | undefined;
-  chatId: number;
-}
 
 export default function ConversationScreen() {
   const params = useLocalSearchParams<{
@@ -40,7 +35,6 @@ export default function ConversationScreen() {
   const [offset, setOffset] = useState(0);
   const [total, setTotal] = useState<number | null>(null);
   const [loading, setLoading] = useState(false);
-  const [encrypted, setEncrypted] = useState(false);
   
   const checkFilesAndRequest = (chatID : number) => {
         try {
@@ -64,7 +58,6 @@ export default function ConversationScreen() {
     sendEncryptedMessage, 
     setupWebSocketConnection, 
     socketRef, 
-    isTypingMessage, 
     sendTypingEvent 
   } = useMessagesAPI({
     sender,
@@ -163,29 +156,26 @@ export default function ConversationScreen() {
       mediaTypes: ImagePicker.MediaTypeOptions.Images,
       allowsEditing: true,
       quality: 0.7,
-      base64: true, // <-- add this
+      base64: true, 
     });
 
     if (!result.canceled && result.assets.length > 0) {
-      const base64Image = result.assets[0].base64; // this is base64 string
+      const base64Image = result.assets[0].base64; 
       setImage(`data:image/jpeg;base64,${base64Image}`);
     }
   };
 
-  // Render each message bubble
   const renderMessage = ({ item }: any) => {
     const isOwn = item.sender_id === sender?.id;
     console.log(item.classification_result)
-    // Decide blur logic (similar to MessageBox)
     const shouldBlur =
       item.classification_result === "Pending" ||
       item.classification_result === "true";
 
-    // Ensure correct image source
     let imageSrc: string | undefined;
     if (item.image) {
       if (item.image.startsWith("data:image")) {
-        imageSrc = item.image; // already prefixed
+        imageSrc = item.image; 
       } else {
         imageSrc = `data:image/png;base64,${item.image}`; // fallback default
       }
@@ -216,7 +206,6 @@ export default function ConversationScreen() {
                   height: 120,
                   borderRadius: 8,
                   marginBottom: 4,
-                  // blurRadius works in React Native for iOS/Android
                   ...(shouldBlur ? { blurRadius: 5 } : {}),
                 }}
               />
