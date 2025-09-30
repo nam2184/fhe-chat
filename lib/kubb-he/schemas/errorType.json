@@ -1,0 +1,1 @@
+{"type":"object","properties":{"section":{"type":"string"},"message":{"type":"string"}},"required":["message","section"],"additionalProperties":false,"x-readme-ref-name":"ErrorType"}
